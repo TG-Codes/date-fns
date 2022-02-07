@@ -17,10 +17,10 @@
     "webpack": "1"
   },
   "scripts": {
-    "build": "yarn run build-date-fns && yarn run build-webpack && yarn run build-babili",
-    "build-date-fns": "env PACKAGE_OUTPUT_PATH=\"$(pwd)/node_modules/date-fns\" ../../scripts/build/package.sh",
-    "build-webpack": "webpack",
-    "build-babili": "babili dist/example.js --out-file dist/example.min.js --minified --no-comments && yarn run stats-size",
+    "build": "node init && yarn run build-date-fns && yarn run build-webpack && yarn run build-babili",
+    "build-date-fns": "node init && env PACKAGE_OUTPUT_PATH=\"$(pwd)/node_modules/date-fns\" ../../scripts/build/package.sh",
+    "build-webpack": "node init && webpack",
+    "build-babili": "node init && babili dist/example.js --out-file dist/example.min.js --minified --no-comments && yarn run stats-size",
     "stats-size": "gzip-size dist/example.min.js | pretty-bytes",
     "test": "test $(env TZ=UTC node ./dist/example.min.js) = true"
   }
